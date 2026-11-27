@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>GCETT Serampore - Campus Saathi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0f0f1a">
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial;background:#0f0f1a;color:white;margin:0;padding:0;padding-bottom:95px}
+.top{padding:22px 18px 18px;background:linear-gradient(135deg,#6d28d9,#2563eb,#06b6d4);border-radius:0 0 28px 28px;position:sticky;top:0;z-index:10}
+.top h1{margin:0;font-size:24px;letter-spacing:0.5px}
+.top p{margin:4px 0 0;opacity:0.85;font-size:13px}
+.top .pill{background:rgba(255,255,255,0.22);display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;margin-top:10px}
+.card{background:#1a1a2e;margin:14px 15px;padding:16px;border-radius:20px;border:1px solid #2a2a44;box-shadow:0 8px 25px rgba(0,0,0,0.3)}
+h2{margin:0 0 12px;font-size:17px}
+.branches{display:flex;gap:8px;flex-wrap:wrap}
+button{border:none;cursor:pointer;font-size:15px}
+.bBtn{background:#2a2a44;color:#cbd5e1;padding:9px 16px;border-radius:20px;font-weight:700}
+.bBtn.active{background:white;color:black;box-shadow:0 4px 15px rgba(255,255,255,0.3)}
+.bigBtn{width:100%;padding:14px;border-radius:14px;background:linear-gradient(90deg,#7c3aed,#2563eb);color:white;font-weight:700;margin-top:8px}
+.green{background:#22c55e!important} .red{background:#ef4444!important} .orange{background:linear-gradient(90deg,#f97316,#f59e0b)!important}
+.half{width:48%;padding:13px;border-radius:13px;color:white;font-weight:700}
+input,select{width:100%;padding:13px;margin:7px 0;background:#262640;border:1px solid #3a3a5c;color:white;border-radius:13px;font-size:15px;outline:none}
+input::placeholder{color:#888}
+.item{background:#262640;padding:13px;border-radius:14px;margin:9px 0;display:flex;justify-content:space-between;align-items:center}
+.item b{font-size:15px}
+.item small{color:#a5b4fc}
+.badge{background:#22c55e;color:white;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.attBig{font-size:38px;margin:5px 0;font-weight:800}
+.attBar{height:10px;background:#333354;border-radius:20px;overflow:hidden;margin:10px 0}
+.attFill{height:100%;width:80%;background:linear-gradient(90deg,#22c55e,#a3e635);border-radius:20px;transition:0.5s}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#16162a;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #2a2a44;z-index:20}
+.nav span{text-align:center;cursor:pointer;color:#777;font-size:12px;line-height:1.4}
+.nav span.active{color:white;font-weight:800}
+.nav span i{font-size:20px;display:block;font-style:normal}
+.page{display:none} .page.active{display:block;animation:fade 0.3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.routineRow{display:flex;gap:12px;align-items:center;background:#262640;padding:12px;border-radius:14px;margin:8px 0}
+.time{background:#7c3aed;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:700;min-width:78px;text-align:center}
+</style><script src=""></script>
+</head>
+<body>
+
+<div class="top">
+<h1>🎓 GCETT Serampore</h1>
+<p>Campus Saathi • Est. 1908 • MAKAUT</p>
+<span class="pill">✨ Now Live For All Branches</span>
+</div>
+
+<div id="home" class="page active">
+<div class="card">
+<h2>👇 Select Your Branch</h2>
+<div class="branches">
+<button class="bBtn active" id="b-CSE" onclick="changeBranch('CSE')">CSE</button>
+<button class="bBtn" id="b-IT" onclick="changeBranch('IT')">IT</button>
+<button class="bBtn" id="b-TT" onclick="changeBranch('TT')">Textile</button>
+<button class="bBtn" id="b-APM" onclick="changeBranch('APM')">APM</button>
+<button class="bBtn" id="b-EE" onclick="changeBranch('EE')">EE</button>
+</div>
+<p style="color:#a5b4fc;margin:12px 0 0">Showing: <b id="curBranch" style="color:white">CSE</b> • Today</p>
+</div>
+
+<div class="card"><h2>📅 Today's Classes - <span class="branchName">CSE</span></h2><div id="routine"></div></div>
+
+<div class="card">
+<h2>✅ Attendance - <span class="branchName">CSE</span></h2>
+<div class="attBig" id="att">80% • Safe 😎</div>
+<div class="attBar"><div class="attFill" id="attBar"></div></div>
+<p style="margin:0;color:#a5b4fc">Present: <b id="p" style="color:white">8</b> / Total: <b id="t" style="color:white">10</b></p>
+<div style="display:flex;justify-content:space-between;margin-top:12px">
+<button class="half green" onclick="mark('present')">✓ Present</button>
+<button class="half red" onclick="mark('absent')">✕ Absent</button>
+</div>
+</div>
+
+<div class="card"><h2>🍔 GCETT Canteen</h2>
+<div class="item"><span><b>Egg Roll</b><br><small>Everyone's Fav • Rs 40</small></span><span class="badge">HOT</span></div>
+<button class="bigBtn orange" onclick="show('canteen')">Order Now →</button>
+</div>
+
+<div class="card"><h2>📢 GCETT Notice</h2><p style="margin:6px 0;color:#cbd5e1">• MAKAUT Exam Form Fillup is going on - All Branches</p><p style="margin:6px 0;color:#cbd5e1">• Tech Fest - Coming Soon! 🔥</p></div>
+</div>
+
+<div id="notes" class="page"><div class="card"><h2>📚 Notes - <span class="branchName">CSE</span></h2><select id="noteSub"></select><input id="noteTitle" placeholder="Ex: DBMS Unit 2 Notes"><input id="noteLink" placeholder="Paste Drive / PDF Link"><button class="bigBtn" onclick="addNote()">+ Add Note</button><div id="noteList"></div></div></div>
+
+<div id="canteen" class="page"><div class="card"><h2>🍔 Canteen Menu</h2>
+<div class="item"><span><b>Egg Roll</b><br><small>Rs 40</small></span><button class="bBtn orange" style="color:white" onclick="order('Egg Roll')">Order</button></div>
+<div class="item"><span><b>Chicken Biryani</b><br><small>Rs 80</small></span><button class="bBtn orange" style="color:white" onclick="order('Chicken Biryani')">Order</button></div>
+<div class="item"><span><b>Chowmein</b><br><small>Rs 50</small></span><button class="bBtn orange" style="color:white" onclick="order('Chowmein')">Order</button></div>
+<div class="item"><span><b>Tea</b><br><small>Rs 10</small></span><button class="bBtn orange" style="color:white" onclick="order('Tea')">Order</button></div>
+<p id="orderMsg" style="color:#4ade80;font-weight:700"></p></div></div>
+
+<div id="lost" class="page"><div class="card"><h2>🔍 Lost & Found</h2><select id="lostType"><option>Lost</option><option>Found</option></select><input id="lostItem" placeholder="Ex: ID Card / Pendrive"><input id="lostPlace" placeholder="Where? Ex: Main Gate / Library"><button class="bigBtn" onclick="addLost()">Post</button><div id="lostList"><div class="item"><span><b>LOST:</b> ID Card near Main Gate</span></div><div class="item"><span><b>FOUND:</b> Calculator in Library</span></div></div></div></div>
+
+<div class="nav">
+<span class="active" id="n-home" onclick="show('home')"><i>🏠</i>Home</span>
+<span id="n-notes" onclick="show('notes')"><i>📚</i>Notes</span>
+<span id="n-canteen" onclick="show('canteen')"><i>🍔</i>Canteen</span>
+<span id="n-lost" onclick="show('lost')"><i>🔍</i>Lost</span>
+</div>
+
+<script>
+let p=8,t=10;
+let routines={
+CSE:[["10:00 AM","Mathematics","Room 13"],["11:00 AM","BESIC ELECTICAL AND ELECTRONICS ","Room 11"],["01:00 PM","PHISICS LAB","Lab 2"],["03:00 PM","PHYSICS LAB","LAB 2 "]],
+IT:[["10:00 AM","MATHEMATICS","Room 13"],["11:00 AM","BASIC ELECTRICAL AND ELECTRONICS ","Room 11"],["01:00 PM","CHEMISTRY LAB","Lab 3"],["03:00 PM","CHEMISTRY BAB","LAB 3"]],
+TT:[["10:00 AM","Yarn Manufacturing","TT Dept"],["11:00 AM","Fabric Structure","TT Dept"],["01:00 PM","Textile Testing Lab","Lab 1"],["03:00 PM","Fibre Science","TT Dept"]],
+APM:[["10:00 AM","Apparel Manufacturing","APM Dept"],["11:00 AM","Fashion Design","APM Dept"],["01:00 PM","Pattern Making Lab","Lab 4"],["03:00 PM","Textile Science","APM Dept"]],
+EE:[["10:00 AM","Electrical Machines","EE Dept"],["11:00 AM","Power System","EE Dept"],["01:00 PM","Electrical Lab","Lab 5"],["03:00 PM","Control System","EE Dept"]]
+};
+let subjects={CSE:['DBMS','OS','CN','DAA'],IT:['DBMS','Data Structure','Web Tech','OS'],TT:['Yarn Mfg','Fabric Structure','Fibre Science','Textile Testing'],APM:['Apparel Mfg','Fashion Design','Pattern Making','Textile Science'],EE:['Electrical Machines','Power System','Control System','Circuit Theory']};
+function renderRoutine(b){
+let h=''; routines[b].forEach(r=>{h+=`<div class="routineRow"><span class="time">${r[0]}</span><span><b>${r[1]}</b><br><small style="color:#a5b4fc">${r[2]}</small></span></div>`});
+document.getElementById('routine').innerHTML=h;
+}
+function changeBranch(b){
+document.getElementById('curBranch').innerText=b;
+document.querySelectorAll('.branchName').forEach(e=>e.innerText=b);
+renderRoutine(b);
+document.querySelectorAll('.bBtn').forEach(e=>e.classList.remove('active'));
+document.getElementById('b-'+b).classList.add('active');
+let sel=document.getElementById('noteSub'); sel.innerHTML=''; subjects[b].forEach(s=>{let o=document.createElement('option');o.text=s;sel.add(o);});
+document.getElementById('noteList').innerHTML=`<div class="item"><span><b>[${b}] ${subjects[b][0]} Notes</b><br><small>Tap to open</small></span><span>📄</span></div>`;
+}
+function mark(type){t++;if(type=='present')p++;document.getElementById('p').innerText=p;document.getElementById('t').innerText=t;let per=Math.round(p/t*100);document.getElementById('att').innerText=per+'% • '+(per>=75?'Safe 😎':'Danger ⚠️');document.getElementById('attBar').style.width=per+'%';}
+function show(id){document.querySelectorAll('.page').forEach(e=>e.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav span').forEach(e=>e.classList.remove('active'));document.getElementById('n-'+id).classList.add('active');}
+function addNote(){let br=document.getElementById('curBranch').innerText;let sub=document.getElementById('noteSub').value;let ti=document.getElementById('noteTitle').value;let li=document.getElementById('noteLink').value;if(!ti)return alert('Please write title');document.getElementById('noteList').innerHTML+=`<div class="item"><span><b>[${br} - ${sub}] ${ti}</b><br><small>Tap to open</small></span><a href="${li}" target="_blank" style="color:white">📄</a></div>`;document.getElementById('noteTitle').value='';document.getElementById('noteLink').value='';alert('Note Added!');}
+function order(item){document.getElementById('orderMsg').innerText='✅ '+item+' Ordered! Token: '+Math.floor(Math.random()*100);alert(item+' Ordered!');}
+function addLost(){let ty=document.getElementById('lostType').value;let it=document.getElementById('lostItem').value;let pl=document.getElementById('lostPlace').value;if(!it)return alert('Please write item');document.getElementById('lostList').innerHTML+=`<div class="item"><span><b>${ty.toUpperCase()}:</b> ${it} - ${pl}</span></div>`;document.getElementById('lostItem').value='';document.getElementById('lostPlace').value='';}
+renderRoutine('CSE'); changeBranch('CSE');
+</script>
+</body>
+</html>
